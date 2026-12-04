@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Antonio's Workspace - Speaking</title>
+    <link rel="stylesheet" href="Estilo.speacking.css">
+</head>
+<body>
+
+    <div class="layout-principal" id="layoutSpeaking">
+
+        <aside class="sidebar" id="sidebarSpeaking">
+            <div class="avatar">
+                <img src="till.jpeg" id="avatar-home" alt="fotoperfil">
+                <p class="username" id="username-home">User0001</p>
+            </div>
+            <nav class="menu">
+                <a href="home.html" class="menubtn">Home</a>
+                <a href="perfil.html" class="menubtn">Profile</a>
+                <a href="inicio.html" class="menubtn">Listening</a>
+                <a href="Speacking.html" class="menubtn activo">Speaking</a>
+                <a href="Reading.html" class="menubtn">Reading</a>
+                <a href="Writing.html" class="menubtn">Writing</a>
+            </nav>
+        </aside>
+
+        <main class="contenido-principal">
+            <div class="barra-acciones-top">
+                <button type="button" id="btnToggleMenu" class="btn-toggle-menu" aria-expanded="true">
+                    ☰ Ocultar menú
+                </button>
+            </div>
+
+            <header class="banner-superior">
+                <div class="banner-barra">
+                    <h1>Are you ready to speak?</h1>
+                </div>
+            </header>
+
+            <div class="mascota-centro">
+                <img src="tonio.jpeg" alt="Mascota Antonio" class="img-mascota">
+            </div>
+
+            <section class="panel-speaking">
+                <div class="fila-controles">
+                    <label for="nivelSelect"><strong>Nivel UNAM:</strong></label>
+                    <select id="nivelSelect" class="select-pildora">
+                        <option value="A1">A1 - Principiante</option>
+                        <option value="A2">A2 - Elemental</option>
+                        <option value="B1">B1 - Intermedio</option>
+                        <option value="B2">B2 - Intermedio Alto</option>
+                        <option value="C1">C1 - Avanzado</option>
+                        <option value="C2">C2 - Maestría</option>
+                        <option value="C3">C3 - Especialización</option>
+                    </select>
+                    <span id="progresoTexto" class="badge-progreso">Ejercicio 1 de 5</span>
+                </div>
+
+                <div id="zonaPermiso" class="zona-permiso">
+                    <button type="button" id="btnPermiso" class="btn-pildora btn-permiso">🎙️ Permitir uso de micrófono</button>
+                </div>
+
+                <div class="caja-palabra" id="fraseTexto">
+                    Apple
+                </div>
+
+                <div class="grupo-botones">
+                    <button type="button" id="btnEscuchar" class="btn-pildora btn-accion">🔊 Listen</button>
+                    <button type="button" id="btnHablar" class="btn-pildora btn-accion" disabled>🎤 Speak</button>
+                    <button type="button" id="btnSiguiente" class="btn-pildora btn-secundario">Next ➡️</button>
+                </div>
+
+                <div id="resultadoBox" class="caja-resultado">
+                    Haz clic en <strong>"Permitir uso de micrófono"</strong> para iniciar la lección.
+                </div>
+            </section>
+
+            <footer class="caja-nota">
+                <p>
+                    <strong>NOTE:</strong> Speak clearly into your microphone after listening to the word or phrase.
+                    All levels follow the UNAM English certification scale (A1 to C3), progressing from basic vocabulary to complex expressions.
+                </p>
+            </footer>
+        </main>
+    </div>
+
+    <script src="speacking.js"></script>
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Antonio's WorkSpace - Home</title>
+<link rel="stylesheet" href="home.css">
+</head>
+<body>
+    <div class="layout">
+        <aside class="barra">
+            <div class="user">
+                <div class="avatar">
+                    <img src="till.jpeg" id="avatar-home" alt="fotoperfil">
+                    <p class="username" id="username-home">User0001</p>
+                </div>
+                <nav class="menu">
+                    <a href="home.html" class="menubtn">Home</a>
+                    <a href="perfil.html" class="menubtn">Profile</a>
+                    <a href="inicio.html" class="menubtn btn-listening">Listening</a>
+                    <a href="Speacking.html" class="menubtn btn-speaking">Speaking</a>
+                    <a href="Reading.html" class="menubtn btn-reading">Reading</a>
+                    <a href="Writing.html" class="menubtn btn-writing">Writing</a>
+                </nav>
+            </div>
+        </aside>
+
+        <main class="main">
+            <h1 class="title">Wellcome to Antonio WorkSpace</h1>
+            <div class="catcirculo">
+                <img src="Antonio pancita arriba.jpeg" alt="Antonio">
+            </div>
+
+            <div class="intro-texto">
+                <p>Hello, user! Welcome to Antonio Work's Space, a program created by students at CBTIS 222 to help students learn English and bring their skills up to par.</p>
+                <p>Are you ready to learn new things and review what you already know? Remember, it's not always about getting a perfect score on your assignments it's about learning, no matter how many times you make a mistake.</p>
+            </div>
+
+            <section class="manual">
+                <h2>How to use Antonio WorkSpace?</h2>
+                <p>Short user manual:</p>
+                <ol>
+                    <li><b>1. Choose a skill:</b> Go to Listening, Speaking, Reading or Writing in the left menu.</li>
+                    <li><b>2. Choose your level:</b> Start in A1 if you are a beginner. You can go up when you feel ready.</li>
+                    <li><b>3. Do the activity:</b> Listen, read or answer. Antonio will help you.</li>
+                    <li><b>4. Check your score:</b> At the end you will see your result. If you make a mistake, try again, that's part of learning.</li>
+                    <li><b>5. Check your Profile:</b> There you can see your progress and your levels.</li>
+                </ol>
+                <p><b>Tip:</b> You don't need to be perfect. Practice a little every day.</p>
+            </section>
+
+            <section class="niveles">
+                <h2>English Levels - What will you learn?</h2>
+                <div class="tabla-wrap">
+                    <table class="tabla-niveles">
+                        <thead>
+                            <tr>
+                                <th>Level</th>
+                                <th>Topics</th>
+                                <th>What you can do</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td data-label="Level"><b>A1 - Beginner</b></td>
+                                <td data-label="Topics">Alphabet, numbers, colors, family, greetings, verb to be, present simple</td>
+                                <td data-label="What you can do">Introduce yourself, say hello, talk about your family and daily routine with simple sentences.</td>
+                            </tr>
+                            <tr>
+                                <td data-label="Level"><b>A2 - Elementary</b></td>
+                                <td data-label="Topics">Past simple, future with going to, comparatives, food, travel, routines</td>
+                                <td data-label="What you can do">Talk about past experiences, make plans, compare people and places, ask for directions.</td>
+                            </tr>
+                            <tr>
+                                <td data-label="Level"><b>B1 - Intermediate</b></td>
+                                <td data-label="Topics">Present perfect, conditionals, phrasal verbs, opinions, work and school</td>
+                                <td data-label="What you can do">Give opinions, explain problems, talk about experiences and dreams, understand main ideas of texts.</td>
+                            </tr>
+                            <tr>
+                                <td data-label="Level"><b>B2 - Upper Intermediate</b></td>
+                                <td data-label="Topics">Passive voice, reported speech, advanced connectors, debates, environment</td>
+                                <td data-label="What you can do">Debate, argue with reasons, understand movies and news, write clear essays.</td>
+                            </tr>
+                            <tr>
+                                <td data-label="Level"><b>C1 - Advanced</b></td>
+                                <td data-label="Topics">Idioms, formal writing, academic vocabulary, inversions, nuances</td>
+                                <td data-label="What you can do">Speak fluently, understand complex texts, write reports, use English for study or work.</td>
+                            </tr>
+                            <tr>
+                                <td data-label="Level"><b>C2 - Proficient</b></td>
+                                <td data-label="Topics">Full mastery, slang, cultural references, professional English</td>
+                                <td data-label="What you can do">Understand almost everything, speak like a native, write and argue with precision.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const imgAvatar = document.getElementById("avatar-home");
+            const txtUsername = document.getElementById("username-home");
+
+            const guardado = JSON.parse(localStorage.getItem("usuario") || "null");
+
+            if (guardado) {
+                if (guardado.username && txtUsername) {
+                    txtUsername.textContent = guardado.username;
+                }
+                if (guardado.foto && imgAvatar) {
+                    imgAvatar.src = guardado.foto;
+                }
+            }
+
+            if (guardado && guardado.id_usuario) {
+                fetch(`api.php?accion=perfil&id_usuario=${guardado.id_usuario}`)
+                    .then(res => res.json())
+                    .then(data => {
+                        if (data.ok && data.usuario) {
+                            if (data.usuario.username && txtUsername) {
+                                txtUsername.textContent = data.usuario.username;
+                            }
+                            if (data.usuario.foto_perfil && imgAvatar) {
+                                imgAvatar.src = data.usuario.foto_perfil;
+                            }
+                            localStorage.setItem("usuario", JSON.stringify({
+                                ...guardado,
+                                username: data.usuario.username,
+                                foto: data.usuario.foto_perfil,
+                                nivel: data.usuario.codigo_nivel_actual
+                            }));
+                        }
+                    })
+                    .catch(() => {});
+            }
+
+            if (imgAvatar) {
+                imgAvatar.addEventListener("error", function () {
+                    this.src = "till.jpeg";
+                });
+            }
+        });
+    </script>
+</body>
+</html>

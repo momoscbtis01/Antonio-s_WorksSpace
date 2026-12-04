@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Antonio's WorkSpace - Writing</title>
+<link rel="stylesheet" href="Writing.css">
+</head>
+<body>
+    <div class="layout" id="layoutWriting">
+        <aside class="barra">
+            <div class="avatar">
+                <img src="till.jpeg" id="avatar-home" alt="fotoperfil">
+                <p class="username" id="username-home">User0001</p>
+            </div>
+            <nav class="menu">
+                <a href="home.html" class="menubtn">Home</a>
+                <a href="perfil.html" class="menubtn">Profile</a>
+                <a href="inicio.html" class="menubtn">Listening</a>
+                <a href="Speacking.html" class="menubtn">Speaking</a>
+                <a href="Reading.html" class="menubtn">Reading</a>
+                <a href="Writing.html" class="menubtn active">Writing</a>
+            </nav>
+        </aside>
+
+        <main class="main">
+            <div class="barra-acciones-top">
+                <button type="button" id="btnToggleMenu" class="btn-toggle-menu" aria-expanded="true">
+                    ☰ Ocultar menú
+                </button>
+            </div>
+
+            <h1 class="title">Writing</h1>
+            <p class="intro-box">Hello, user! In this section you will practice <b>writing in English</b>. Don't worry about being perfect. The goal is to write, make mistakes, and improve.</p>
+            <p class="tip-box"><b>Antonio's tip:</b> Write a little every day. First think your idea, then write it in simple sentences.</p>
+
+            <section class="manual">
+                <h2>1. Choose your level</h2>
+                <p>Start where you feel comfortable. You can change it anytime.</p>
+                <div class="niveles-btns">
+                    <button type="button" onclick="cambiarNivel('A1', 'Beginner')" class="menubtn">A1 - Beginner</button>
+                    <button type="button" onclick="cambiarNivel('A2', 'Elementary')" class="menubtn">A2 - Elementary</button>
+                    <button type="button" onclick="cambiarNivel('B1', 'Intermediate')" class="menubtn">B1 - Intermediate</button>
+                    <button type="button" onclick="cambiarNivel('B2', 'Upper Int.')" class="menubtn">B2 - Upper Intermediate</button>
+                    <button type="button" onclick="cambiarNivel('C1', 'Advanced')" class="menubtn">C1 - Advanced</button>
+                    <button type="button" onclick="cambiarNivel('C2', 'Proficient')" class="menubtn">C2 - Proficient</button>
+                </div>
+                <p class="estado-nivel">Your current level: <b id="nivel-actual">A1 - Beginner</b> (Target: <b id="meta-palabras">30</b> words)</p>
+                <p id="descripcion-nivel">Write 3-5 simple sentences about yourself. Use: I am, I like, I have.</p>
+
+                <div class="idea-rapida-box">
+                    <button type="button" onclick="generarIdeaRapida()">🎲 Random Idea for My Level</button>
+                    <p id="idea-rapida" class="idea-rapida-texto"></p>
+                </div>
+            </section>
+
+            <section class="niveles">
+                <h2>2. Writing Activities</h2>
+                <p>Choose one activity and write it below:</p>
+                <div class="tabla-wrap">
+                    <table class="tabla-niveles">
+                        <thead>
+                            <tr>
+                                <th>Activity</th>
+                                <th>What to write</th>
+                                <th>Words</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><b>1. My Presentation</b></td>
+                                <td>Introduce yourself: name, age, city, family, hobbies.</td>
+                                <td>30 - 50 words</td>
+                                <td><button type="button" onclick="usarTema('My Presentation: My name is... I am from... I like...')">Use this topic</button></td>
+                            </tr>
+                            <tr>
+                                <td><b>2. My Daily Routine</b></td>
+                                <td>What do you do every day? Use present simple.</td>
+                                <td>40 - 60 words</td>
+                                <td><button type="button" onclick="usarTema('My Daily Routine: I wake up at... Then I... In the afternoon I...')">Use this topic</button></td>
+                            </tr>
+                            <tr>
+                                <td><b>3. My Favorite Place</b></td>
+                                <td>Describe your favorite place. Why do you like it?</td>
+                                <td>50 - 80 words</td>
+                                <td><button type="button" onclick="usarTema('My Favorite Place: My favorite place is... because... There is... I feel...')">Use this topic</button></td>
+                            </tr>
+                            <tr>
+                                <td><b>4. A Memorable Trip</b></td>
+                                <td>Write about a trip or special day in the past. Use past simple.</td>
+                                <td>60 - 90 words</td>
+                                <td><button type="button" onclick="usarTema('A Memorable Trip: Last year I went to... I saw... It was amazing because...')">Use this topic</button></td>
+                            </tr>
+                            <tr>
+                                <td><b>5. Opinion Essay</b></td>
+                                <td>Do you think homework is important? Give 2 reasons.</td>
+                                <td>80 - 120 words</td>
+                                <td><button type="button" onclick="usarTema('Opinion: In my opinion, homework is... First,... Second,... In conclusion,...')">Use this topic</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="manual">
+                <div class="header-write">
+                    <h2>3. Write Here</h2>
+                    <div class="timer-controls">
+                        <span>⏱️ 5-Min Focus Timer: <b id="timer">05:00</b></span>
+                        <button type="button" onclick="iniciarTimer()">Start</button>
+                        <button type="button" onclick="reiniciarTimer()">Reset</button>
+                    </div>
+                </div>
+
+                <p class="tema-linea"><b>Topic:</b> <span id="tema-actual">My Presentation</span></p>
+
+                <form id="form-writing" onsubmit="enviarWriting(event)">
+                    <label for="texto-writing"><b>Your text:</b></label>
+                    <textarea id="texto-writing" rows="10" placeholder="Start writing here... Example: My name is..."></textarea>
+
+                    <div class="barra-contadores">
+                        <p>Words: <b id="contador">0</b> | Sentences: <b id="contador-oraciones">0</b> | Characters: <b id="contador-caracteres">0</b></p>
+                        <div class="acciones-editor">
+                            <button type="button" onclick="limpiarTexto()">Clear</button>
+                            <button type="button" onclick="revisarTexto()">Quick Check</button>
+                            <button type="submit">📤 Submit Writing</button>
+                        </div>
+                    </div>
+                </form>
+
+                <p id="resultado" class="resultado-rapido"></p>
+
+                <div id="calificacion-box" class="calificacion-box">
+                    <h3>📊 Approximate Word-Count Score</h3>
+                    <p><b>Level evaluated:</b> <span id="eval-nivel">A1</span></p>
+                    <p><b>Words written / Target:</b> <span id="eval-palabras">0 / 30</span></p>
+                    <p class="nota-destacada"><b>Estimated score:</b> <span id="eval-nota">0 / 100</span></p>
+                    <p id="eval-mensaje" class="eval-mensaje"></p>
+                </div>
+
+                <h3 class="checklist-titulo">Before you finish, check:</h3>
+                <ul>
+                    <li><input type="checkbox"> I started sentences with a capital letter.</li>
+                    <li><input type="checkbox"> I used a period (.) at the end of each sentence.</li>
+                    <li><input type="checkbox"> I checked my verbs: I am / he is / I like / she likes.</li>
+                    <li><input type="checkbox"> I checked spelling of common words (because, friend, favorite).</li>
+                    <li><input type="checkbox"> I read my text aloud to check if it sounds natural.</li>
+                </ul>
+            </section>
+
+            <section class="niveles">
+                <h2>4. Help Box - Useful Words</h2>
+                <div class="tabla-wrap">
+                    <table class="tabla-niveles">
+                        <thead>
+                            <tr>
+                                <th>To start</th>
+                                <th>To connect</th>
+                                <th>Time expressions</th>
+                                <th>To finish</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>My name is...<br>I am from...<br>Today I want to talk about...<br>In my opinion...</td>
+                                <td>and, but, because<br>however, although<br>for example, such as<br>also, too, besides</td>
+                                <td>Every day, usually<br>Yesterday, last week<br>First, then, after that<br>In the future, soon</td>
+                                <td>In conclusion...<br>Finally...<br>To sum up...<br>That is why I like...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="recuerdo-final"><b>Remember:</b> It's okay to make mistakes. Antonio is proud of you for trying!</p>
+            </section>
+        </main>
+    </div>
+    <script src="Ethan.js"></script>
+</body>
+</html>

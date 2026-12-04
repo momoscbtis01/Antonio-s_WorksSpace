@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Basic English</title>
+    <link rel="stylesheet" href="style.r.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+<header>
+    <h1>Basic English</h1>
+    <p>Level A1 - A2</p>
+</header>
+
+<main class="lectura">
+    <div class="barra-lectura-top">
+        <a href="Reading.html" class="volver">← Back to Reading</a>
+        <button type="button" id="btnToggleMenu" class="btn-toggle-menu" aria-expanded="true">
+            ☰ Ocultar menú
+        </button>
+    </div>
+
+    <h2>My Daily Routine</h2>
+
+    <div class="texto-lectura">
+        <p>
+            My name is Anna. I am 15 years old and I live in London.
+            Every day, I wake up at seven o'clock.
+            I have breakfast with my family.
+            Then, I go to school by bus.
+        </p>
+
+        <p>
+            My favorite subject is English.
+            After school, I do my homework and play with my dog.
+            In the evening, I have dinner with my parents.
+            Finally, I go to bed at ten o'clock.
+        </p>
+    </div>
+
+    <h2>Reading Comprehension</h2>
+    <p class="instruccion-quiz">Choose the correct answer.</p>
+
+    <form class="quiz" data-level="basico">
+        <fieldset>
+            <legend>1. Where does Anna live?</legend>
+            <label><input type="radio" name="q1" value="a"> Paris</label>
+            <label><input type="radio" name="q1" value="b"> London</label>
+            <label><input type="radio" name="q1" value="c"> Madrid</label>
+        </fieldset>
+
+        <fieldset>
+            <legend>2. What time does Anna wake up?</legend>
+            <label><input type="radio" name="q2" value="a"> At seven</label>
+            <label><input type="radio" name="q2" value="b"> At eight</label>
+            <label><input type="radio" name="q2" value="c"> At nine</label>
+        </fieldset>
+
+        <fieldset>
+            <legend>3. How does she go to school?</legend>
+            <label><input type="radio" name="q3" value="a"> By car</label>
+            <label><input type="radio" name="q3" value="b"> By bike</label>
+            <label><input type="radio" name="q3" value="c"> By bus</label>
+        </fieldset>
+
+        <fieldset>
+            <legend>4. What is her favorite subject?</legend>
+            <label><input type="radio" name="q4" value="a"> Math</label>
+            <label><input type="radio" name="q4" value="b"> English</label>
+            <label><input type="radio" name="q4" value="c"> Science</label>
+        </fieldset>
+
+        <fieldset>
+            <legend>5. What time does she go to bed?</legend>
+            <label><input type="radio" name="q5" value="a"> At ten</label>
+            <label><input type="radio" name="q5" value="b"> At eleven</label>
+            <label><input type="radio" name="q5" value="c"> At nine</label>
+        </fieldset>
+
+        <button type="submit">Check answers</button>
+        <p class="resultado"></p>
+    </form>
+</main>
+
+<footer>
+    <p>English Learning - Practice every day!</p>
+</footer>
+
+</body>
+</html>

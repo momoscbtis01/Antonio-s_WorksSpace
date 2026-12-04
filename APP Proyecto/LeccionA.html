@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Antonio's WorkSpace</title>
+<link rel="stylesheet" href="inicio.css">
+</head>
+<body>
+<div class="layout" id="layoutListening">
+  <aside class="barra" id="barraListening">
+    <div class="avatar">
+      <img src="till.jpeg" id="avatar-home" alt="fotoperfil">
+      <p class="username" id="username-home">User0001</p>
+    </div>
+    <nav class="menu">
+      <a href="home.html" class="menubtn">Home</a>
+      <a href="perfil.html" class="menubtn">Profile</a>
+      <a href="inicio.html" class="menubtn">Listening</a>
+      <a href="Speacking.html" class="menubtn">Speaking</a>
+      <a href="Reading.html" class="menubtn">Reading</a>
+      <a href="Writing.html" class="menubtn">Writing</a>
+    </nav>
+    <p class="nivel" id="nivelTxt">Nivel: </p>
+  </aside>
+  <main class="chat-main">
+    <div class="chat-top-bar">
+      <button type="button" id="btnToggleMenu" class="btn-toggle-menu" aria-expanded="true">
+        ☰ Ocultar menú
+      </button>
+    </div>
+    <div id="chat" class="chat"></div>
+    <div class="input-area">
+      <input type="text" id="msgInput" placeholder="Write your answer here...">
+      <button id="btnEnviar">Enviar</button>
+    </div>
+  </main>
+</div>
+<script src="antonio.js"></script>
+</body>
+</html>

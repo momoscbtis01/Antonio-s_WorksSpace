@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar sesión / Registrar</title>
+    <link rel="stylesheet" href="seccion.css">
+</head>
+<body>
+
+    <div class="fondo"></div>
+
+    <main class="login-card">
+        <div class="logo-antonio">
+            <img src="Antonio pancita arriba.jpeg" id="preview-antonio" alt="Antonio">
+        </div>
+
+        <div class="tabs" role="tablist">
+            <button type="button" id="tab-login" class="tab active" role="tab" aria-selected="true">Iniciar sesión</button>
+            <button type="button" id="tab-registro" class="tab" role="tab" aria-selected="false">Registrar</button>
+        </div>
+
+        <div id="vista-login">
+            <h1>Iniciar Sesión</h1>
+
+            <form id="form-login" novalidate>
+                <div class="input-box">
+                    <input type="text" id="correo-login" placeholder="Correo electrónico o usuario" autocomplete="username" required>
+                </div>
+
+                <div class="input-box">
+                    <input type="password" id="password-login" placeholder="Contraseña" autocomplete="current-password" required>
+                </div>
+
+                <p class="error" id="error-login" aria-live="polite"></p>
+
+                <button type="submit" class="btn-iniciar">✓ &nbsp; Iniciar sesión</button>
+            </form>
+        </div>
+
+        <div id="vista-registro" style="display: none;">
+            <h1>Registrar Usuario</h1>
+
+            <form id="form-registro" novalidate>
+                <div class="input-box">
+                    <input type="text" id="username" placeholder="Nombre de usuario" autocomplete="username" required>
+                </div>
+
+                <div class="input-box">
+                    <input type="email" id="correo" placeholder="Correo electrónico" autocomplete="email" required>
+                </div>
+
+                <div class="input-box">
+                    <input type="password" id="password" placeholder="Contraseña" autocomplete="new-password" required>
+                </div>
+
+                <div class="input-box">
+                    <input type="password" id="confirmar" placeholder="Confirmar contraseña" autocomplete="new-password" required>
+                </div>
+
+                <p class="error" id="error-msg" aria-live="polite"></p>
+
+                <label class="foto-label" for="input-foto">
+                    Elegir foto de perfil (opcional)
+                </label>
+                <input type="file" id="input-foto" accept="image/*" hidden>
+                <p class="foto-nombre" id="nombre-foto">Ningún archivo seleccionado</p>
+
+                <button type="submit" class="btn-iniciar">✓ &nbsp; Registrar</button>
+            </form>
+        </div>
+    </main>
+
+    <p class="footer">Elaborado por Alumnos del CBTis 222</p>
+
+    <script src="registro.js"></script>
+</body>
+</html>
